@@ -218,7 +218,7 @@ def search_faqs(request: ToolRequest) -> dict:
             # More recent version wins when otherwise similar; duplicate policy FAQs are intentionally not merged.
             phrase_bonus = 2 if query.casefold().strip() in faq.get("question","").casefold() else 0
             scored.append((overlap + phrase_bonus, faq.get("updated_at",""), faq))
-    scored.sort(key=lambda x:(-x[0], x[1] if False else "", x[1]), reverse=False)
+    scored.sort(key=lambda x:(x[0], x[1]), reverse=True)
     results = []
     for _, _, faq in scored[:8]:
         results.append({"faq_id":faq["faq_id"],"question":faq["question"],"answer":faq["answer"],"updated_at":faq["updated_at"]})
