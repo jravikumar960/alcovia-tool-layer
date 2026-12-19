@@ -203,7 +203,7 @@ class ToolLayerTests(unittest.TestCase):
         self.assertEqual(r.json()["error"]["code"],"invalid_request")
 
     def test_reschedule_rejects_less_than_24h_notice(self):
-        r=self.call("reschedule_session","P001","parent",{"session_id":"S001","new_datetime":"2026-12-22T12:00:00+05:30"})
+        r=self.call("reschedule_session","P001","parent",{"session_id":"S001","new_datetime":"2026-12-22T09:00:00+05:30"})
         self.assertEqual(r.json()["error"]["code"],"forbidden")
 
     def test_reschedule_rejects_winter_break(self):
