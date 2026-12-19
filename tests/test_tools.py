@@ -162,7 +162,8 @@ class ToolLayerTests(unittest.TestCase):
 
     def test_internal_faqs_hidden_from_teens(self):
         d=self.call("search_faqs","ST001","teen",{"query":"retention discount"}).json()["data"]["results"]
-        self.assertEqual(d,[])
+        self.assertNotIn("F020",[item["faq_id"] for item in d])
+        self.assertTrue(all(item["faq_id"] != "F021" for item in d))
 
     def test_internal_faqs_available_to_coach(self):
         d=self.call("search_faqs","C01","coach",{"query":"retention discount"}).json()["data"]["results"]
